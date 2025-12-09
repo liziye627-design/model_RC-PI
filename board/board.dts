@@ -1,0 +1,211 @@
+/**
+ * RT-Thread RuiChing
+ *
+ * COPYRIGHT (C) 2024-2025 Shanghai Real-Thread Electronic Technology Co., Ltd.
+ * All rights reserved.
+ *
+ * The license and distribution terms for this file may be
+ * found in the file LICENSE in this distribution.
+ */
+/dts-v1/;
+#include "rc3506j.dtsi"
+#include "ruiching-lcd-mipi-4_3-480x800.dtsi"
+
+&gpio0_c7 {
+	pull-up-down = <0>;
+	weak-pull-keeper = <0>;
+	schmitt = <1>;
+	mux = <2>;
+	drive-strength = <7>;
+	input-enable = <0>;
+	slew-rate = <0>;
+	open-drain = <0>;
+};
+
+&gpio0_a3 {
+	rmio = <2>;
+	pull-up-down = <0>;
+	weak-pull-keeper = <0>;
+	schmitt = <1>;
+	mux = <7>;
+	drive-strength = <7>;
+	input-enable = <0>;
+	slew-rate = <0>;
+	open-drain = <0>;
+};
+
+&gpio0_a2 {
+	rmio = <1>;
+	pull-up-down = <0>;
+	weak-pull-keeper = <0>;
+	schmitt = <1>;
+	mux = <7>;
+	drive-strength = <7>;
+	input-enable = <0>;
+	slew-rate = <0>;
+	open-drain = <0>;
+};
+
+&console {
+	status = "okay";
+	console-name = "fiq_debugger";
+};
+
+&i2c0 {
+	status = "okay";
+	interrupt-affinity = <&cpu0>;
+	pinctrl = <&gpio0_b6 &gpio0_b7>;
+};
+
+&i2c1 {
+	status = "okay";
+	interrupt-affinity = <&cpu0>;
+	pinctrl = <&gpio0_a1 &gpio0_a0>;
+};
+
+&i2c2 {
+	status = "disable";
+	interrupt-affinity = <&cpu0>;
+};
+
+&uart1 {
+	status = "okay";
+	interrupt-affinity = <&cpu0>;
+	pinctrl = <&gpio0_a2 &gpio0_a3>;
+};
+
+&uart3 {
+	status = "okay";
+	interrupt-affinity = <&cpu0>;
+	pinctrl = <&gpio0_a4 &gpio0_a5 &gpio0_a6 &gpio0_a7>;
+};
+
+&uart2 {
+	status = "disable";
+	interrupt-affinity = <&cpu0>;
+};
+
+&uart5 {
+	status = "okay";
+	interrupt-affinity = <&cpu0>;
+	pinctrl = <&gpio1_d2 &gpio1_d3>;
+};
+
+&uart4 {
+	status = "disable";
+	interrupt-affinity = <&cpu0>;
+};
+
+&spi0 {
+	status = "okay";
+	interrupt-affinity = <&cpu0>;
+	pinctrl = <&gpio0_b3 &gpio0_c1 &gpio0_b4>;
+};
+
+&spi1 {
+	status = "disable";
+	interrupt-affinity = <&cpu0>;
+};
+
+&wdt1 {
+	status = "okay";
+};
+
+&wdt0 {
+	status = "okay";
+};
+
+&can0 {
+	status = "okay";
+	interrupt-affinity = <&cpu0>;
+	pinctrl = <&gpio0_c3 &gpio0_c4>;
+};
+
+&can1 {
+	status = "disable";
+	interrupt-affinity = <&cpu0>;
+};
+
+&pwm1_8ch_2 {
+	status = "disable";
+};
+
+&pwm1_8ch_3 {
+	status = "disable";
+};
+
+&pwm1_8ch_0 {
+	status = "disable";
+};
+
+&pwm1_8ch_1 {
+	status = "disable";
+};
+
+&pwm1_8ch_6 {
+	status = "disable";
+};
+
+&pwm1_8ch_7 {
+	status = "disable";
+};
+
+&pwm1_8ch_4 {
+	status = "disable";
+};
+
+&pwm1_8ch_5 {
+	status = "disable";
+};
+
+&pwm0_4ch_3 {
+	status = "disable";
+};
+
+&pwm0_4ch_2 {
+	status = "okay";
+	pinctrl = <&gpio0_c2>;
+};
+
+&pwm0_4ch_1 {
+	status = "disable";
+};
+
+&pwm0_4ch_0 {
+	status = "okay";
+};
+
+&gmac1 {
+	status = "okay";
+	netmask1 = "255.255.255.0";
+	interrupt-affinity = <&cpu0>;
+	pinctrl = <&gpio3_b6 &gpio3_a6 &gpio3_a7 &gpio3_b1 &gpio3_b2 &gpio3_b3 &gpio3_b0 &gpio3_b5 &gpio3_b4>;
+	mac-addr1 = "08:00:27:ae:56:88";
+	static-ip-addr1 = "192.168.3.100";
+	gateway1 = "192.168.3.1";
+	dhcp = "disable";
+};
+
+&gmac0 {
+	status = "okay";
+	netmask0 = "255.255.255.0";
+	interrupt-affinity = <&cpu0>;
+	pinctrl = <&gpio2_c0 &gpio2_b0 &gpio2_b1 &gpio2_b3 &gpio2_b4 &gpio2_b5 &gpio2_b2 &gpio2_b7 &gpio2_b6>;
+	mac-addr0 = "08:00:27:ae:56:87";
+	gateway0 = "192.168.2.1";
+	static-ip-addr0 = "192.168.2.100";
+	dhcp = "disable";
+};
+
+&dns {
+	status = "okay";
+	dns1 = "223.6.6.6";
+	dns0 = "114.114.114.114";
+};
+
+&mmc {
+	status = "okay";
+	interrupt-affinity = <&cpu0>;
+	pinctrl = <&gpio3_a1 &gpio3_a0 &gpio3_a2 &gpio3_a3 &gpio3_a4 &gpio3_a5>;
+};
+

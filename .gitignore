@@ -1,0 +1,35 @@
+# Build output
+Debug/
+build/
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.axf
+
+# Python cache
+*.pyc
+*.pyo
+__pycache__/
+
+# IDE files
+.settings/
+*.launch
+
+# Config backups
+.config.old
+
+# SCons cache
+.sconsign.dblite
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS files
+Thumbs.db
+.DS_Store
